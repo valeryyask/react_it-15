@@ -1,13 +1,13 @@
-// src/components/ErrorMessage.jsx — БЛОК С ТЕКСТОМ ОШИБКИ.
-// Рисуется внутри страницы, поэтому спиннер его не перекрывает.
-// Если message пустой — ничего не показывает.
+// src/components/ErrorMessage.jsx — блок с текстом ошибки на Material UI Alert.
+
+import { Alert } from "@mui/material";
 
 export default function ErrorMessage({ message }) {
   if (!message) return null;
 
   return (
-    <p className="error" role="alert">
+    <Alert severity="error" sx={{ mb: 2 }}>
       {message}
-    </p>
+    </Alert>
   );
 }

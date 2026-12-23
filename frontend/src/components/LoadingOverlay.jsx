@@ -1,5 +1,4 @@
 // src/components/LoadingOverlay.jsx — ГЛОБАЛЬНОЕ ОКНО ЗАГРУЗКИ (спиннер на весь экран).
-// Показывается при входе и регистрации (пока state.auth.status === "loading").
 
 import { useSelector } from "react-redux";
 import { selectIsLoading } from "../store/selectors";

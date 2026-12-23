@@ -1,46 +1,45 @@
-// src/services/AccountService.js — СЕРВИС-ЗАГЛУШКА аккаунтов ("объект с данными об аккаунтах" из задания).
+// src/services/AccountService.js — СЕРВИС-ЗАГЛУШКА аккаунтов.
 // Хранит список пользователей в памяти, умеет проверять вход и регистрировать новых.
 
-import Account from "../models/Account"; // модель аккаунта
+import Account from "../models/Account";
 
 export default class AccountService {
-  #accounts; // приватный список аккаунтов (инкапсуляция: снаружи недоступен)
+  #accounts;
 
   constructor(initial = []) {
-    // initial — стартовый список
     this.#accounts = initial;
   }
 
   authenticate(login, password) {
-    // АВТОРИЗАЦИЯ: проверка логина и пароля
     return this.#accounts.find(
-      // ищем аккаунт, у которого совпали ОБА поля
-      (account) => account.login === login && account.password === password,
-    ); // вернёт Account или undefined
+      (account) =>
+        account.login === login.trim() && account.password === password,
+    );
   }
 
   register({ login, password, name }) {
-    // РЕГИСТРАЦИЯ нового пользователя
-    if (!login || !password || !name) {
-      // хотя бы одно поле пустое
+    const cleanLogin = String(login ?? "").trim();
+    const cleanName = String(name ?? "").trim();
+
+    if (!cleanLogin || !password || !cleanName) {
       return { ok: false, error: "Заполните все поля" };
     }
 
-    const exists = this.#accounts.some((account) => account.login === login); // some — есть ли хоть один с таким логином
+    const exists = this.#accounts.some(
+      (account) => account.login === cleanLogin,
+    );
     if (exists) {
-      // логин занят
       return { ok: false, error: "Такой логин уже занят" };
     }
 
-    const account = new Account(login, password, name); // создаём объект нового аккаунта
-    this.#accounts = [...this.#accounts, account]; // добавляем в НОВЫЙ массив
-    return { ok: true, account }; // сообщаем об успехе
+    const account = new Account(cleanLogin, password, cleanName, "Пользователь");
+    this.#accounts = [...this.#accounts, account];
+    return { ok: true, account };
   }
 }
 
-// Единственный экземпляр сервиса (синглтон) с тестовыми аккаунтами
 export const accountService = new AccountService([
-  new Account("admin", "admin123", "Администратор"),
-  new Account("user", "user123", "Пользователь"),
-  new Account("test@mail.ru", "123456", "Тест Пользователь"),
+  new Account("admin", "admin123", "Администратор", "Администратор"),
+  new Account("user", "user123", "Пользователь", "Пользователь"),
+  new Account("test@mail.ru", "123456", "Тест Пользователь", "Пользователь"),
 ]);

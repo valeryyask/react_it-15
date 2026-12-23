@@ -1,14 +1,18 @@
-// src/pages/RegisterPage.jsx — СТРАНИЦА РЕГИСТРАЦИИ.
-// Регистрация через Redux: dispatch(registerUser(...)). При успехе — переход на /login.
+// src/pages/RegisterPage.jsx — СТРАНИЦА РЕГИСТРАЦИИ (Material UI).
 
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  registerUser,
-  clearAuthError,
-  selectAuthError,
-} from "../store/authSlice";
+  Button,
+  CircularProgress,
+  Paper,
+  Stack,
+  TextField,
+  Typography,
+} from "@mui/material";
+import { clearAuthError, registerUser } from "../store/slices/authSlice";
+import { selectAuthError, selectIsLoading } from "../store/selectors";
 import ErrorMessage from "../components/ErrorMessage";
 
 export default function RegisterPage() {
@@ -18,6 +22,7 @@ export default function RegisterPage() {
 
   const dispatch = useDispatch();
   const error = useSelector(selectAuthError);
+  const loading = useSelector(selectIsLoading);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -29,48 +34,75 @@ export default function RegisterPage() {
 
     dispatch(registerUser({ login, password, name }))
       .unwrap()
-      .then(() => navigate("/login"))
+      .then(() => {
+        navigate("/login");
+      })
       .catch(() => {});
   };
 
   return (
-    <section className="card">
-      <h2>Регистрация</h2>
-      <form className="form" onSubmit={handleSubmit}>
-        <div className="field">
-          <label>Имя</label>
-          <input
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Ваше имя"
-          />
-        </div>
-        <div className="field">
-          <label>Логин / Email</label>
-          <input
-            value={login}
-            onChange={(e) => setLogin(e.target.value)}
-            placeholder="Придумайте логин"
-          />
-        </div>
-        <div className="field">
-          <label>Пароль</label>
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••"
-          />
-        </div>
-        <ErrorMessage message={error} />
-        <button type="submit" className="btn btn-primary">
-          Зарегистрироваться
-        </button>
-      </form>
-      <div style={{ marginTop: "16px", fontSize: "14px", textAlign: "center" }}>
-        <span>Уже есть аккаунт? </span>
-        <Link to="/login">Войти</Link>
-      </div>
-    </section>
+    <div className="auth-page">
+      <Paper elevation={2} sx={{ p: 4, width: "100%", maxWidth: 420 }}>
+        <Typography variant="h5" fontWeight={600} gutterBottom>
+          Регистрация
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mb: 2.5 }}>
+          Создание нового аккаунта
+        </Typography>
+
+        <form onSubmit={handleSubmit}>
+          <Stack spacing={2}>
+            <TextField
+              label="Имя"
+              size="small"
+              fullWidth
+              required
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              placeholder="Ваше имя"
+              slotProps={{ htmlInput: { minLength: 2 } }}
+            />
+            <TextField
+              label="Логин / Email"
+              size="small"
+              fullWidth
+              required
+              value={login}
+              onChange={(e) => setLogin(e.target.value)}
+              placeholder="Придумайте логин"
+              slotProps={{ htmlInput: { minLength: 3 } }}
+            />
+            <TextField
+              label="Пароль"
+              type="password"
+              size="small"
+              fullWidth
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••"
+              slotProps={{ htmlInput: { minLength: 4 } }}
+            />
+            <ErrorMessage message={error} />
+            <Button
+              type="submit"
+              variant="contained"
+              size="large"
+              fullWidth
+              disabled={loading}
+              startIcon={
+                loading ? <CircularProgress size={18} color="inherit" /> : null
+              }
+            >
+              {loading ? "Создание…" : "Зарегистрироваться"}
+            </Button>
+          </Stack>
+        </form>
+
+        <Typography variant="body2" align="center" sx={{ mt: 2 }}>
+          Уже есть аккаунт? <Link to="/login">Войти</Link>
+        </Typography>
+      </Paper>
+    </div>
   );
 }

@@ -1,11 +1,8 @@
-// src/components/DeleteAgentButton.jsx — удаление риелтора со спиннером на кнопке.
-// Работает со слайсом agents.
+// src/components/DeleteAgentButton.jsx — удаление риелтора со спиннером.
 
 import { useDispatch, useSelector } from "react-redux";
-import {
-  deleteAgent,
-  selectIsAgentDeleting,
-} from "../store/agentsSlice";
+import { deleteAgent } from "../store/slices/agentsSlice";
+import { selectIsAgentDeleting } from "../store/selectors";
 import DeleteButton from "./DeleteButton";
 
 export default function DeleteAgentButton({ id }) {

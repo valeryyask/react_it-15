@@ -1,11 +1,8 @@
-// src/components/DeletePropertyButton.jsx — ОПЕРАЦИЯ УДАЛЕНИЯ объекта недвижимости.
-// Сам диспатчит deleteProperty и сам следит за своим спиннером по id строки.
+// src/components/DeletePropertyButton.jsx — удаление объекта недвижимости со спиннером.
 
 import { useDispatch, useSelector } from "react-redux";
-import {
-  deleteProperty,
-  selectIsPropertyDeleting,
-} from "../store/propertiesSlice";
+import { deleteProperty } from "../store/slices/propertiesSlice";
+import { selectIsPropertyDeleting } from "../store/selectors";
 import DeleteButton from "./DeleteButton";
 
 export default function DeletePropertyButton({ id }) {

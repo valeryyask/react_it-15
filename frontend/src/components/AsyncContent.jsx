@@ -1,9 +1,6 @@
-// src/components/AsyncContent.jsx — "СПИННЕР -> РЕЗУЛЬТАТ ИЛИ ОШИБКА".
-// Универсальная обёртка для данных, которые грузятся запросом:
-//   status "idle" / "loading"  -> крутится спиннер;
-//   status "succeeded"         -> показываем содержимое (таблицу);
-//   status "failed"            -> ошибка и кнопка "Повторить".
+// src/components/AsyncContent.jsx — обёртка для асинхронной загрузки данных.
 
+import { Button } from "@mui/material";
 import ErrorMessage from "./ErrorMessage";
 import LoadingBlock from "./LoadingBlock";
 
@@ -13,9 +10,9 @@ export default function AsyncContent({ status, error, onRetry, children }) {
       <div>
         <ErrorMessage message={error} />
         {onRetry && (
-          <button type="button" className="btn btn-outline" onClick={onRetry}>
+          <Button variant="outlined" onClick={onRetry}>
             Повторить загрузку
-          </button>
+          </Button>
         )}
       </div>
     );

@@ -1,0 +1,31 @@
+{
+  "propertyTypes": [
+    "Квартира",
+    "Дом",
+    "Коммерческая",
+    "Апартаменты",
+    "Пентхаус"
+  ],
+  "titleMinLength": 3,
+  "titleMaxLength": 100,
+  "forbiddenWords": ["тест", "test", "демо", "demo"],
+  "locationMinLength": 5,
+  "locationMaxLength": 120,
+  "areaMin": 10,
+  "areaMax": 5000,
+  "priceMin": 10000,
+  "priceMax": 5000000,
+  "pricePerSqmMin": 500,
+  "pricePerSqmMax": 20000,
+  "descriptionMaxLength": 500,
+  "premiumPriceThreshold": 200000,
+  "descriptionMinLengthWhenPremium": 10,
+  "agentNameMinLength": 2,
+  "agentNameMaxLength": 80,
+  "agentAgencyMinLength": 2,
+  "agentAgencyMaxLength": 100,
+  "agentCityMinLength": 2,
+  "agentCityMaxLength": 80,
+  "agentPhoneMinDigits": 7,
+  "agentPhoneMaxDigits": 15
+}
