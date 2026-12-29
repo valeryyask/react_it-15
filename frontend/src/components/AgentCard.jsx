@@ -19,7 +19,10 @@ import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
 
 export default function AgentCard({ item, onEdit, onDelete, isDeleting }) {
   return (
-    <Card variant="outlined" className="entity-card">
+    <Card
+      variant="outlined"
+      sx={{ height: "100%", display: "flex", flexDirection: "column" }}
+    >
       <CardContent sx={{ flex: 1 }}>
         <Stack
           direction="row"

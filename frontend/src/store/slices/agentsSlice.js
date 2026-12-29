@@ -3,6 +3,7 @@
 // Поддерживает добавление, редактирование, одиночное и массовое удаление.
 
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
+import { apiClient } from "../../services/apiClient";
 import { delay } from "../../utils/delay";
 
 const AGENTS_URL = "https://jsonplaceholder.typicode.com/users";
@@ -11,12 +12,8 @@ export const fetchAgents = createAsyncThunk(
   "agents/fetch",
   async (_, { rejectWithValue, signal }) => {
     try {
-      const response = await fetch(AGENTS_URL, { signal });
-      if (!response.ok) {
-        return rejectWithValue(`Ошибка сервера: ${response.status}`);
-      }
-      const users = await response.json();
-      return users.map((user) => ({
+      const response = await apiClient.get(AGENTS_URL, { signal });
+      return response.data.map((user) => ({
         id: user.id,
         name: user.name,
         agency: user.company.name,
@@ -24,7 +21,10 @@ export const fetchAgents = createAsyncThunk(
         phone: user.phone,
         email: user.email,
       }));
-    } catch {
+    } catch (error) {
+      if (error.response) {
+        return rejectWithValue(`Ошибка сервера: ${error.response.status}`);
+      }
       return rejectWithValue(
         "Не удалось загрузить список агентов. Проверьте подключение к сети.",
       );

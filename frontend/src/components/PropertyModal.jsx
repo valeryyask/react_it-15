@@ -1,4 +1,4 @@
-// src/components/PropertyModal.jsx — модальное окно объекта недвижимости на Material UI Dialog.
+// src/components/PropertyModal.jsx — модальное окно объекта недвижимости на MUI Dialog.
 
 import { Dialog, DialogContent, DialogTitle, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
@@ -8,8 +8,6 @@ export default function PropertyModal({
   open,
   initialItem,
   existingProperties,
-  rules,
-  rulesSource,
   isSaving,
   onSubmit,
   onValidationError,
@@ -42,8 +40,6 @@ export default function PropertyModal({
             key={initialItem ? `edit-${initialItem.id}` : "add"}
             initialItem={initialItem}
             existingProperties={existingProperties}
-            rules={rules}
-            rulesSource={rulesSource}
             isSaving={isSaving}
             onSubmit={onSubmit}
             onValidationError={onValidationError}

@@ -1,4 +1,4 @@
-// src/components/AgentModal.jsx — модальное окно риелтора на Material UI Dialog.
+// src/components/AgentModal.jsx — модальное окно риелтора на MUI Dialog.
 
 import { Dialog, DialogContent, DialogTitle, IconButton } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
@@ -8,8 +8,6 @@ export default function AgentModal({
   open,
   initialItem,
   existingAgents,
-  rules,
-  rulesSource,
   isSaving,
   onSubmit,
   onValidationError,
@@ -40,8 +38,6 @@ export default function AgentModal({
             key={initialItem ? `edit-${initialItem.id}` : "add"}
             initialItem={initialItem}
             existingAgents={existingAgents}
-            rules={rules}
-            rulesSource={rulesSource}
             isSaving={isSaving}
             onSubmit={onSubmit}
             onValidationError={onValidationError}

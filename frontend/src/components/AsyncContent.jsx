@@ -1,26 +1,30 @@
-// src/components/AsyncContent.jsx — обёртка для асинхронной загрузки данных.
+// src/components/AsyncContent.jsx — обёртка для асинхронной загрузки на MUI.
 
-import { Button } from "@mui/material";
-import ErrorMessage from "./ErrorMessage";
-import LoadingBlock from "./LoadingBlock";
+import { Alert, Box, Button, CircularProgress } from "@mui/material";
 
 export default function AsyncContent({ status, error, onRetry, children }) {
   if (status === "failed") {
     return (
-      <div>
-        <ErrorMessage message={error} />
+      <Box>
+        <Alert severity="error" sx={{ mb: 2 }}>
+          {error}
+        </Alert>
         {onRetry && (
           <Button variant="outlined" onClick={onRetry}>
             Повторить загрузку
           </Button>
         )}
-      </div>
+      </Box>
     );
   }
 
   if (status !== "succeeded") {
-    return <LoadingBlock loading />;
+    return (
+      <Box sx={{ display: "flex", justifyContent: "center", py: 8 }}>
+        <CircularProgress />
+      </Box>
+    );
   }
 
-  return <>{children}</>;
+  return children;
 }

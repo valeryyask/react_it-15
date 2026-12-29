@@ -1,4 +1,4 @@
-// src/components/ValidationDialog.jsx — диалоговое окно ошибок валидации на Material UI.
+// src/components/ValidationDialog.jsx — диалоговое окно ошибок на MUI Dialog + List.
 
 import {
   Button,
@@ -6,6 +6,9 @@ import {
   DialogActions,
   DialogContent,
   DialogTitle,
+  List,
+  ListItem,
+  ListItemText,
   Typography,
 } from "@mui/material";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
@@ -22,9 +25,9 @@ export default function ValidationDialog({
       onClose={onClose}
       maxWidth="sm"
       fullWidth
-      sx={{ zIndex: 1500 }}
+      sx={{ zIndex: (theme) => theme.zIndex.modal + 50 }}
     >
-      <DialogTitle className="validation-dialog-title">
+      <DialogTitle sx={{ display: "flex", alignItems: "center", gap: 1 }}>
         <WarningAmberIcon color="error" />
         <span>{title}</span>
       </DialogTitle>
@@ -32,14 +35,20 @@ export default function ValidationDialog({
         {errors.length === 1 && !errors[0].label ? (
           <Typography>{errors[0].message}</Typography>
         ) : (
-          <ul className="validation-dialog-list">
+          <List dense disablePadding>
             {errors.map((err, index) => (
-              <li key={`${err.field ?? "error"}-${index}`}>
-                {err.label ? <strong>{err.label}: </strong> : null}
-                <span>{err.message}</span>
-              </li>
+              <ListItem key={`${err.field ?? "error"}-${index}`} disableGutters>
+                <ListItemText
+                  primary={
+                    <>
+                      {err.label && <strong>{err.label}: </strong>}
+                      {err.message}
+                    </>
+                  }
+                />
+              </ListItem>
             ))}
-          </ul>
+          </List>
         )}
       </DialogContent>
       <DialogActions>

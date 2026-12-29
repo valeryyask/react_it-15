@@ -21,7 +21,10 @@ export default function PropertyCard({ item, onEdit, onDelete, isDeleting }) {
   const isPremium = Number(item.price) >= HIGH_PRICE_LIMIT;
 
   return (
-    <Card variant="outlined" className="entity-card">
+    <Card
+      variant="outlined"
+      sx={{ height: "100%", display: "flex", flexDirection: "column" }}
+    >
       <CardContent sx={{ flex: 1 }}>
         <Stack
           direction="row"

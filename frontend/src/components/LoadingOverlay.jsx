@@ -1,17 +1,18 @@
-// src/components/LoadingOverlay.jsx — ГЛОБАЛЬНОЕ ОКНО ЗАГРУЗКИ (спиннер на весь экран).
+// src/components/LoadingOverlay.jsx — глобальный индикатор загрузки на MUI Backdrop.
 
 import { useSelector } from "react-redux";
+import { Backdrop, CircularProgress } from "@mui/material";
 import { selectIsLoading } from "../store/selectors";
-import Spinner from "./Spinner";
 
 export default function LoadingOverlay() {
   const isLoading = useSelector(selectIsLoading);
 
-  if (!isLoading) return null;
-
   return (
-    <div className="overlay overlay-fixed" role="status" aria-live="polite">
-      <Spinner />
-    </div>
+    <Backdrop
+      open={isLoading}
+      sx={{ color: "#fff", zIndex: (theme) => theme.zIndex.modal + 100 }}
+    >
+      <CircularProgress color="inherit" />
+    </Backdrop>
   );
 }

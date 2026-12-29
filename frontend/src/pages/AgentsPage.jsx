@@ -1,10 +1,8 @@
-// src/pages/AgentsPage.jsx — СТРАНИЦА РИЕЛТОРОВ (Material UI).
-// Список загружается реальным fetch с JSONPlaceholder.
-// Два вида (таблица MUI и карточки MUI), модальное добавление/изменение и валидация.
+// src/pages/AgentsPage.jsx — страница риелторов (MUI + DataGrid + Formik + Yup).
 
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Alert, Button, Snackbar, Stack, Typography } from "@mui/material";
+import { Alert, Box, Button, Snackbar, Stack, Typography } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
 import GridViewIcon from "@mui/icons-material/GridView";
 import ViewListIcon from "@mui/icons-material/ViewList";
@@ -25,17 +23,13 @@ import {
   selectDeletingAgentIds,
   selectIsSavingAgent,
 } from "../store/selectors";
-import {
-  DEFAULT_VALIDATION_RULES,
-  loadValidationRules,
-} from "../services/validationService";
-import AsyncContent from "../components/AsyncContent";
-import ErrorMessage from "../components/ErrorMessage";
-import StatsBar from "../components/StatsBar";
 import AgentsTable from "../components/AgentsTable";
 import AgentCard from "../components/AgentCard";
 import AgentModal from "../components/AgentModal";
 import ValidationDialog from "../components/ValidationDialog";
+import AsyncContent from "../components/AsyncContent";
+import ErrorMessage from "../components/ErrorMessage";
+import StatsBar from "../components/StatsBar";
 
 export default function AgentsPage() {
   const dispatch = useDispatch();
@@ -50,10 +44,6 @@ export default function AgentsPage() {
   const [view, setView] = useState("table");
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingItem, setEditingItem] = useState(null);
-  const [validationRules, setValidationRules] = useState(
-    DEFAULT_VALIDATION_RULES,
-  );
-  const [rulesSource, setRulesSource] = useState("default");
   const [dialog, setDialog] = useState({
     open: false,
     title: "Проверьте введённые данные",
@@ -68,19 +58,6 @@ export default function AgentsPage() {
   }, [status, dispatch]);
 
   useEffect(() => {
-    let cancelled = false;
-    loadValidationRules().then(({ rules, source }) => {
-      if (!cancelled) {
-        setValidationRules(rules);
-        setRulesSource(source);
-      }
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  useEffect(() => {
     return () => {
       dispatch(clearAgentsError());
     };
@@ -88,14 +65,10 @@ export default function AgentsPage() {
 
   const showToast = (text) => setSnackbar({ open: true, text });
   const closeToast = () => setSnackbar((prev) => ({ ...prev, open: false }));
-
-  const showErrorDialog = (title, errors) => {
+  const showErrorDialog = (title, errors) =>
     setDialog({ open: true, title, errors });
-  };
-
-  const closeErrorDialog = () => {
+  const closeErrorDialog = () =>
     setDialog((prev) => ({ ...prev, open: false }));
-  };
 
   const handleOpenAdd = () => {
     setEditingItem(null);
@@ -135,9 +108,7 @@ export default function AgentsPage() {
     try {
       await dispatch(deleteAgent(id)).unwrap();
       showToast("Риелтор удалён");
-      if (editingItem?.id === id) {
-        handleCloseModal();
-      }
+      if (editingItem?.id === id) handleCloseModal();
     } catch (deleteError) {
       const msg =
         typeof deleteError === "string"
@@ -151,9 +122,7 @@ export default function AgentsPage() {
     try {
       await dispatch(deleteMultipleAgents(ids)).unwrap();
       showToast(`Удалено риелторов: ${ids.length}`);
-      if (editingItem && ids.includes(editingItem.id)) {
-        handleCloseModal();
-      }
+      if (editingItem && ids.includes(editingItem.id)) handleCloseModal();
     } catch (deleteError) {
       const msg =
         typeof deleteError === "string"
@@ -164,7 +133,7 @@ export default function AgentsPage() {
   };
 
   return (
-    <section className="page">
+    <Box>
       <Typography variant="h5" fontWeight={600} sx={{ mb: 2 }}>
         Риелторы
       </Typography>
@@ -183,7 +152,13 @@ export default function AgentsPage() {
           ]}
         />
 
-        <div className="toolbar">
+        <Stack
+          direction={{ xs: "column", sm: "row" }}
+          justifyContent="space-between"
+          alignItems={{ xs: "stretch", sm: "center" }}
+          spacing={1.5}
+          sx={{ mb: 2 }}
+        >
           <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap">
             <Typography variant="body2" color="text.secondary">
               Вид отображения:
@@ -213,7 +188,7 @@ export default function AgentsPage() {
           >
             Добавить риелтора
           </Button>
-        </div>
+        </Stack>
 
         {agents.length === 0 ? (
           <Typography color="text.secondary" sx={{ py: 3 }}>
@@ -228,7 +203,13 @@ export default function AgentsPage() {
             onDeleteMultiple={handleDeleteMultiple}
           />
         ) : (
-          <div className="cards-grid">
+          <Box
+            sx={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+              gap: 2,
+            }}
+          >
             {agents.map((item) => (
               <AgentCard
                 key={item.id}
@@ -238,7 +219,7 @@ export default function AgentsPage() {
                 onDelete={handleDelete}
               />
             ))}
-          </div>
+          </Box>
         )}
       </AsyncContent>
 
@@ -246,8 +227,6 @@ export default function AgentsPage() {
         open={isModalOpen}
         initialItem={editingItem}
         existingAgents={agents}
-        rules={validationRules}
-        rulesSource={rulesSource}
         isSaving={isSaving}
         onSubmit={handleSave}
         onValidationError={(errors) =>
@@ -273,6 +252,6 @@ export default function AgentsPage() {
           {snackbar.text}
         </Alert>
       </Snackbar>
-    </section>
+    </Box>
   );
 }
